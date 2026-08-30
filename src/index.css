@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap');
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Mulish', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #ffffff;
+    color: #0f172a;
+    -webkit-overflow-scrolling: touch;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Prevent 300ms tap delay, laggy touch interactions, and sticky hover states on mobile */
+  button, a, input, select, textarea, [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ================= Custom Animated Arrow Button ================= */
+.animated-arrow-btn {
+  line-height: 1;
+  text-decoration: none;
+  display: inline-flex;
+  border: none;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--btn-bg, #000066);
+  color: var(--btn-text, #ffffff);
+  border-radius: 9999px;
+  font-weight: 600;
+  padding: 0.65rem 1.6rem 0.65rem 0.65rem;
+  white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  transition: background-color 0.25s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.animated-arrow-btn .button__icon-wrapper {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  position: relative;
+  color: var(--btn-icon-color, #000066);
+  background-color: var(--btn-icon-bg, #FFFF99);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  will-change: transform, background-color;
+  transform: translate3d(0, 0, 0);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.animated-arrow-btn:hover {
+  background-color: var(--btn-hover-bg, #000080);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 102, 0.25);
+  transform: translate3d(0, -1px, 0);
+}
+
+.animated-arrow-btn:active {
+  transform: translate3d(0, 1px, 0) scale(0.98);
+}
+
+.animated-arrow-btn:hover .button__icon-wrapper {
+  background-color: #ffffff;
+  color: #000066;
+}
+
+.animated-arrow-btn .button__icon-svg--copy {
+  position: absolute;
+  transform: translate(-150%, 150%);
+}
+
+.animated-arrow-btn:hover .button__icon-svg:first-child {
+  transition: transform 0.3s ease-in-out;
+  transform: translate(150%, -150%);
+}
+
+.animated-arrow-btn:hover .button__icon-svg--copy {
+  transition: transform 0.3s ease-in-out 0.08s;
+  transform: translate(0);
+}
